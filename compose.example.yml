@@ -1,0 +1,30 @@
+# Accession next to a library app. Pick the inbox volume for yours (see README.md).
+services:
+  accession:
+    image: ghcr.io/ehmvi/accession:0.1
+    container_name: accession
+    restart: unless-stopped
+    # The owner of the library folder (the image defaults to 1000:1000).
+    user: "1000:1000"
+    environment:
+      - ACCESSION_LIBRARY_NAME=BookOrbit library
+      - ACCESSION_LIBRARY_URL=https://books.example.org/
+      # Required as soon as the port is reachable from other machines:
+      # - ACCESSION_TOKEN=<openssl rand -hex 32>
+      # Optional libgen-mcp settings, passed through:
+      # - LIBGEN_MCP_UNPAYWALL_EMAIL=you@example.org
+      # - LIBGEN_MCP_CORE_KEY=...
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # The same host folder your library app imports from:
+      #   BookOrbit             the folder behind BOOK_DOCK_PATH (Library Dock)
+      #   Calibre-Web Automated the folder mounted at /cwa-book-ingest
+      #   BookLore              the folder mounted at /bookdrop (BookDrop)
+      #   Kavita, Komga         a library folder (no review step: books appear at the next scan)
+      - ./bookorbit/data/app/book-dock:/inbox
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

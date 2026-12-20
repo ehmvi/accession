@@ -1,0 +1,4 @@
+node_modules/
+inbox/
+*.log
+.DS_Store
