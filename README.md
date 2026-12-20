@@ -158,8 +158,3 @@ follow its releases.
 npm test                 # node --test, offline: test/fixtures/fake-libgen.js stands in for libgen-mcp
 ACCESSION_INBOX=./inbox LIBGEN_MCP_BIN=/path/to/libgen-mcp npm start
 ```
-
-## License
-
-MIT. The image also contains `libgen-mcp`, under its own MIT license
-([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
